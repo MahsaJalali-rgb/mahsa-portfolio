@@ -7,6 +7,7 @@ import { supabase } from "../services/supabase";
 type Profile = {
   id: string;
   name: string;
+  university: string | null;
   position: string | null;
   field: string | null;
   bio: string | null;
@@ -22,6 +23,7 @@ type Profile = {
 
 const emptyForm = {
   name: "",
+  university: "",
   position: "",
   field: "",
   bio: "",
@@ -77,6 +79,7 @@ export default function AdminProfile() {
 
         setForm({
   name: data.name ?? "",
+  university: data.university ?? "",
   position: data.position ?? "",
   field: data.field ?? "",
   bio: data.bio ?? "",
@@ -201,8 +204,10 @@ export default function AdminProfile() {
       bannerImageUrl = uploadedUrl;
     }
 
-    const payload = {
+
+const payload = {
   name: form.name,
+  university: form.university,
   position: form.position,
   field: form.field,
   bio: form.bio,
@@ -216,6 +221,7 @@ export default function AdminProfile() {
   banner_image_url: bannerImageUrl,
   updated_at: new Date().toISOString(),
 };
+
 
     const { data: existingProfile, error: fetchError } = await supabase
       .from("profiles")
@@ -266,9 +272,11 @@ export default function AdminProfile() {
 
     setProfile(updatedProfile ?? null);
 
-    if (updatedProfile) {
+
+if (updatedProfile) {
   setForm({
     name: updatedProfile.name ?? "",
+    university: updatedProfile.university ?? "",
     position: updatedProfile.position ?? "",
     field: updatedProfile.field ?? "",
     bio: updatedProfile.bio ?? "",
@@ -278,13 +286,11 @@ export default function AdminProfile() {
     address: updatedProfile.address ?? "",
     phone: updatedProfile.phone ?? "",
     x_account: updatedProfile.x_account ?? "",
-    profile_image_url:
-      updatedProfile.profile_image_url ?? "",
-    banner_image_url:
-      updatedProfile.banner_image_url ?? "",
+    profile_image_url: updatedProfile.profile_image_url ?? "",
+    banner_image_url: updatedProfile.banner_image_url ?? "",
   });
 }
-    
+
 
     setImageFile(null);
     setBannerFile(null);
@@ -393,6 +399,29 @@ return (
               placeholder="Professor Name"
             />
           </div>
+<div>
+  <label
+    htmlFor="university"
+    className="mb-2 block text-sm font-medium text-gray-300"
+  >
+    University
+  </label>
+
+  <input
+    id="university"
+    type="text"
+    value={form.university}
+    onChange={(event) =>
+      setForm({
+        ...form,
+        university: event.target.value,
+      })
+    }
+    placeholder="Polytechnique Montréal"
+    className="w-full rounded-lg border border-gray-700 bg-[#111820] px-4 py-3 text-white outline-none focus:border-blue-500"
+  />
+</div>
+
 
           <div>
             <label

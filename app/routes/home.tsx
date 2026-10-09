@@ -21,6 +21,7 @@ type Research = {
 type Profile = {
   id: string;
   name: string;
+  university: string | null;
   position: string | null;
   field: string | null;
   bio: string | null;
@@ -574,21 +575,33 @@ useEffect(() => {
   <div className="relative z-20 mx-auto w-full max-w-7xl px-6 pb-20 md:px-10 md:pb-24 lg:pb-28">
     <div className="max-w-4xl">
       {/* Small Label */}
-      <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/60 md:text-sm">
-        Researcher & Professor
-      </p>
+  
+<p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/60 md:text-sm">
+  <span className="block">Researcher</span>
+  <span className="block">Tenure-Track Assistant Professor</span>
+</p>
 
       {/* Name */}
       <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">
         {loadingProfile ? "Loading..." : profile?.name}
       </h1>
 
-      {/* Position */}
-      {profile?.position && (
-        <p className="mt-6 max-w-2xl text-xl font-light leading-relaxed text-white/85 md:text-2xl">
-          {profile.position}
-        </p>
-      )}
+
+{/* University */}
+{profile?.university && (
+  <p className="mt-6 max-w-2xl text-xl font-bold leading-relaxed text-white/85 md:text-2xl">
+    {profile.university}
+  </p>
+)}
+
+{/* Position */}
+{profile?.position && (
+  <p className="mt-1 max-w-2xl text-xl font-light leading-relaxed text-white/85 md:text-2xl">
+    {profile.position}
+  </p>
+)}
+
+
 
       {/* Research Field */}
       {profile?.field && (
@@ -651,21 +664,23 @@ useEffect(() => {
     {/* Biography Frame */}
     <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white">
       <div className="grid md:grid-cols-2 md:items-stretch">
-        
-        {/* Profile Image */}
-        <div className="p-6 md:p-8">
-          {profile?.profile_image_url ? (
-            <img
-              src={profile.profile_image_url}
-              alt={profile.name}
-              className="h-full min-h-[420px] w-full rounded-2xl object-cover"
-            />
-          ) : (
-            <div className="flex min-h-[420px] items-center justify-center rounded-2xl bg-gray-100 text-sm text-gray-400">
-              No profile image
-            </div>
-          )}
-        </div>
+  
+{/* Profile Image */}
+<div className="p-6 md:p-8">
+  {profile?.profile_image_url ? (
+    <img
+      src={profile.profile_image_url}
+      alt={profile.name}
+      className="h-[380px] w-full rounded-2xl object-cover md:h-[550px]"
+    />
+  ) : (
+    <div className="flex h-[280px] items-center justify-center rounded-2xl bg-gray-100 text-sm text-gray-400 md:h-[320px]">
+      No profile image
+    </div>
+  )}
+</div>
+
+
 
         {/* Biography Content */}
         <div className="flex flex-col justify-center px-6 py-10 md:px-10 lg:px-14">
@@ -676,7 +691,11 @@ useEffect(() => {
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
             {profile?.name}
           </h2>
-
+          {profile?.university && (
+            <p className="mt-3 text-base text-gray-500">
+              {profile.university}
+            </p>
+          )}
           {profile?.position && (
             <p className="mt-3 text-base text-gray-500">
               {profile.position}
