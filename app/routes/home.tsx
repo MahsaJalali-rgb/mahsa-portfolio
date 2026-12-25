@@ -102,6 +102,7 @@ type News = {
 };
 
 export default function Home() {
+const [isPageReady, setIsPageReady] = useState(false);
 const [research, setResearch] = useState<Research[]>([]);
 const [loadingResearch, setLoadingResearch] = useState(true);
 const [showAllResearch, setShowAllResearch] = useState(false);
@@ -270,6 +271,24 @@ useEffect(() => {
 }, []);
 
 useEffect(() => {
+  if (loadingProfile) return;
+
+  const bannerUrl = profile?.banner_image_url;
+
+  if (!bannerUrl) {
+    setIsPageReady(true);
+    return;
+  }
+
+  const img = new Image();
+
+  img.onload = () => setIsPageReady(true);
+  img.onerror = () => setIsPageReady(true);
+
+  img.src = bannerUrl;
+}, [loadingProfile, profile]);
+
+useEffect(() => {
   async function loadResearch() {
     const { data, error } = await supabase
       .from("research")
@@ -291,6 +310,24 @@ useEffect(() => {
   loadResearch();
 }, []);
 
+
+if (!isPageReady) {
+  return (
+    <div className="academic-loader">
+      <div className="academic-loader-content">
+        <div className="academic-loader-mark" />
+
+        <p className="academic-loader-title">
+          {profile?.name ?? "Mahsa Jalali"}
+        </p>
+
+        <p className="academic-loader-subtitle">
+          Research & Academic Excellence
+        </p>
+      </div>
+    </div>
+  );
+}
   return (
     <main className="min-h-screen bg-white text-gray-900">
 

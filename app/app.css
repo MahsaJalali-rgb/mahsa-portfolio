@@ -10,3 +10,62 @@ body {
   background: #ffffff;
   color: #111827;
 }
+
+/* Academic Loading Screen */
+
+.academic-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.academic-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.academic-loader-mark {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #1f2937;
+  border-radius: 50%;
+  animation: academic-spin 1s linear infinite;
+}
+
+.academic-loader-title {
+  color: #111827;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.academic-loader-subtitle {
+  color: #9ca3af;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+@keyframes academic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.academic-loader-fade-out {
+  animation: academic-fade-out 0.5s ease forwards;
+}
+
+@keyframes academic-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
